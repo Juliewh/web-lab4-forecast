@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Прогноз погоды для текущего местоположения и выбранных городов."
+    >
+    <title>Прогноз погоды</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <header class="app-header">
+      <a class="app-logo" href="#" aria-label="Прогноз погоды — главная">
+        <span class="app-logo__icon" aria-hidden="true">☁</span>
+        <span>Прогноз погоды</span>
+      </a>
+
+      <button class="refresh-button" id="refresh-button" type="button" disabled>
+        Обновить
+      </button>
+    </header>
+
+    <main class="app-main">
+      <section class="page-intro" aria-labelledby="page-title">
+        <p class="page-intro__eyebrow">Погода на ближайшие дни</p>
+        <h1 id="page-title">Узнай, что взять с собой</h1>
+      </section>
+
+      <div class="app-layout">
+        <aside class="locations-panel" aria-labelledby="locations-title">
+          <h2 id="locations-title">Мои города</h2>
+
+          <p
+            class="location-message"
+            id="location-message"
+            role="status"
+            aria-live="polite"
+          >
+            Определяем местоположение…
+          </p>
+
+          <section class="city-form-section" id="city-form-section" hidden>
+            <h3 id="city-form-title">Добавить город</h3>
+            <p id="city-form-description">
+              Начни вводить название и выбери город из подсказок.
+            </p>
+
+            <form class="city-form" id="city-form" novalidate>
+              <label for="city-input">Название города</label>
+
+              <div class="city-form__input-wrap">
+                <input
+                  id="city-input"
+                  name="city"
+                  type="text"
+                  placeholder="Например, Казань"
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-controls="city-suggestions"
+                  aria-expanded="false"
+                  aria-describedby="city-error"
+                >
+
+                <ul
+                  class="city-suggestions"
+                  id="city-suggestions"
+                  role="listbox"
+                  aria-label="Подходящие города"
+                  hidden
+                ></ul>
+              </div>
+
+              <p
+                class="city-form__error"
+                id="city-error"
+                role="alert"
+                aria-live="polite"
+                hidden
+              ></p>
+
+              <button class="city-form__submit" type="submit">
+                Добавить город
+              </button>
+            </form>
+          </section>
+
+          <ul
+            class="location-list"
+            id="location-list"
+            aria-label="Выбранные местоположения"
+          ></ul>
+
+          <p class="locations-empty" id="locations-empty" hidden>
+            Здесь появятся выбранные города.
+          </p>
+        </aside>
+
+        <section class="weather-panel" aria-labelledby="selected-location-title">
+          <div class="weather-panel__header">
+            <div>
+              <p class="weather-panel__eyebrow">Прогноз для</p>
+              <h2 id="selected-location-title">Текущее местоположение</h2>
+            </div>
+
+            <p class="last-updated" id="last-updated" hidden></p>
+          </div>
+
+          <p
+            class="weather-idle"
+            id="weather-idle"
+            role="status"
+            aria-live="polite"
+          >
+            Прогноз появится после определения местоположения.
+          </p>
+
+          <p
+            class="weather-loading"
+            id="weather-loading"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            Загружаем прогноз…
+          </p>
+
+          <div class="weather-error" id="weather-error" role="alert" hidden>
+            <p id="weather-error-message">
+              Не удалось загрузить прогноз погоды.
+            </p>
+            <button id="retry-button" type="button">Попробовать ещё раз</button>
+          </div>
+
+          <div class="weather-content" id="weather-content" hidden>
+            <section
+              class="today-summary"
+              id="today-summary"
+              aria-labelledby="today-summary-title"
+            >
+              <h3 id="today-summary-title">Сейчас</h3>
+              <p class="today-summary__temperature" id="current-temperature">
+                —
+              </p>
+              <p id="current-condition">—</p>
+            </section>
+
+            <section class="forecast" aria-labelledby="forecast-title">
+              <h3 id="forecast-title">Прогноз на 3 дня</h3>
+
+              <div class="forecast-list" id="forecast-list">
+                <article class="forecast-card" data-day-index="0">
+                  <h4 class="forecast-card__day">Сегодня</h4>
+                  <p class="forecast-card__date" data-forecast-date>—</p>
+                  <p class="forecast-card__condition" data-forecast-condition>
+                    —
+                  </p>
+                  <p class="forecast-card__temperatures">
+                    <span data-temperature-max>—</span>
+                    <span aria-hidden="true">/</span>
+                    <span data-temperature-min>—</span>
+                  </p>
+                </article>
+
+                <article class="forecast-card" data-day-index="1">
+                  <h4 class="forecast-card__day">Завтра</h4>
+                  <p class="forecast-card__date" data-forecast-date>—</p>
+                  <p class="forecast-card__condition" data-forecast-condition>
+                    —
+                  </p>
+                  <p class="forecast-card__temperatures">
+                    <span data-temperature-max>—</span>
+                    <span aria-hidden="true">/</span>
+                    <span data-temperature-min>—</span>
+                  </p>
+                </article>
+
+                <article class="forecast-card" data-day-index="2">
+                  <h4 class="forecast-card__day">Послезавтра</h4>
+                  <p class="forecast-card__date" data-forecast-date>—</p>
+                  <p class="forecast-card__condition" data-forecast-condition>
+                    —
+                  </p>
+                  <p class="forecast-card__temperatures">
+                    <span data-temperature-max>—</span>
+                    <span aria-hidden="true">/</span>
+                    <span data-temperature-min>—</span>
+                  </p>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
