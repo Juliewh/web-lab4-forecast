@@ -475,3 +475,53 @@ a:focus-visible {
   margin: 10px 0 0;
   font-weight: 700;
 }
+
+@media (max-width: 600px) {
+  .weather-panel__header {
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 20px;
+  }
+
+  .last-updated {
+    margin: 0;
+  }
+
+  .forecast-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .forecast-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 3px;
+  }
+
+  .forecast-card h4 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .forecast-card__date {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .forecast-card__condition {
+    grid-column: 1;
+    grid-row: 3;
+    min-height: 0;
+    margin-top: 5px;
+  }
+
+  .forecast-card__temperatures {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    justify-content: flex-end;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
