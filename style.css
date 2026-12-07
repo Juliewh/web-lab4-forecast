@@ -349,3 +349,129 @@ a:focus-visible {
 .locations-empty {
   margin: 14px 0 0;
 }
+
+.weather-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.weather-panel__eyebrow {
+  margin: 0 0 6px;
+  color: #d3e2d3;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.weather-panel__header h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  overflow-wrap: anywhere;
+}
+
+.last-updated {
+  flex: 0 0 auto;
+  margin: 3px 0 0;
+  color: #dce8dc;
+  font-size: 0.78rem;
+}
+
+.weather-idle,
+.weather-loading {
+  margin: 0;
+  color: #e2ebe2;
+  line-height: 1.5;
+}
+
+.weather-error {
+  padding: 15px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 9%);
+}
+
+.weather-error p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+#retry-button {
+  min-height: 40px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #f4f5ee;
+  color: #304b3b;
+  font-weight: 700;
+}
+
+#retry-button:hover {
+  background: #e3ebe1;
+}
+
+.today-summary {
+  margin-bottom: 26px;
+}
+
+.today-summary h3,
+.forecast h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.today-summary__temperature {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 4.8rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+#current-condition {
+  margin: 8px 0 0;
+  color: #e2ebe2;
+}
+
+.forecast-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.forecast-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 9%);
+}
+
+.forecast-card h4 {
+  margin: 0 0 5px;
+  font-size: 0.92rem;
+}
+
+.forecast-card__date,
+.forecast-card__condition {
+  margin: 0;
+  color: #e2ebe2;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.forecast-card__condition {
+  min-height: 2.9em;
+  margin-top: 10px;
+}
+
+.forecast-card__temperatures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  font-weight: 700;
+}
