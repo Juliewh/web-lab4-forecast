@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Прогноз погоды</title>
+  <rect width="64" height="64" rx="16" fill="#f4f5ee"></rect>
+  <circle cx="43" cy="21" r="9" fill="#c6b66e"></circle>
+  <path d="M18 48h29a9.5 9.5 0 0 0 0-19h-.8a14 14 0 0 0-26.9 4.4A7.4 7.4 0 0 0 18 48Z" fill="#668572"></path>
+</svg>
