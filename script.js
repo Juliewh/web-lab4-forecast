@@ -45,6 +45,7 @@ function showCurrentLocation(latitude, longitude) {
 
   window.weatherAppState.locations = [location];
   window.weatherAppState.selectedLocationId = location.id;
+  saveWeatherState();
 
   locationMessage.textContent = "Местоположение определено.";
   selectedLocationTitle.textContent = location.name;
@@ -84,26 +85,6 @@ function handleLocationError(error) {
   );
 }
 
-if ("geolocation" in navigator) {
-  navigator.geolocation.getCurrentPosition(
-    (position) => {
-      showCurrentLocation(
-        position.coords.latitude,
-        position.coords.longitude
-      );
-    },
-    handleLocationError,
-    {
-      enableHighAccuracy: false,
-      timeout: 10000,
-      maximumAge: 0,
-    }
-  );
-} else {
-  showLocationFallback(
-    "Браузер не поддерживает геопозицию. Укажите город вручную."
-  );
-}
 
 const cityForm = document.getElementById("city-form");
 const cityInput = document.getElementById("city-input");
@@ -311,6 +292,7 @@ function selectLocation(locationId) {
   }
 
   window.weatherAppState.selectedLocationId = location.id;
+  saveWeatherState();
   selectedLocationTitle.textContent = location.name;
   
   loadWeather(location);
@@ -494,3 +476,124 @@ function reloadSelectedWeather() {
 
 refreshButton.addEventListener("click", reloadSelectedWeather);
 retryButton.addEventListener("click", reloadSelectedWeather);
+
+const WEATHER_STORAGE_KEY = "weather-app-state";
+
+function saveWeatherState() {
+  try {
+    localStorage.setItem(
+      WEATHER_STORAGE_KEY,
+      JSON.stringify({
+        locations: window.weatherAppState.locations,
+        selectedLocationId: window.weatherAppState.selectedLocationId,
+      })
+    );
+  } catch {
+   
+  }
+}
+
+function isValidSavedLocation(location) {
+  return (
+    location &&
+    typeof location.id === "string" &&
+    typeof location.name === "string" &&
+    Number.isFinite(location.latitude) &&
+    Number.isFinite(location.longitude)
+  );
+}
+
+function readWeatherState() {
+  try {
+    const savedValue = localStorage.getItem(WEATHER_STORAGE_KEY);
+
+    if (!savedValue) {
+      return null;
+    }
+
+    const savedState = JSON.parse(savedValue);
+    const locations = Array.isArray(savedState.locations)
+      ? savedState.locations.filter(isValidSavedLocation)
+      : [];
+
+    if (locations.length === 0) {
+      return null;
+    }
+
+    const selectedLocationExists = locations.some(
+      (location) => location.id === savedState.selectedLocationId
+    );
+
+    return {
+      locations,
+      selectedLocationId: selectedLocationExists
+        ? savedState.selectedLocationId
+        : locations[0].id,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function renderSavedLocation(location) {
+  const item = document.createElement("li");
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.dataset.locationId = location.id;
+  button.textContent = location.name;
+  button.setAttribute(
+    "aria-pressed",
+    String(location.id === window.weatherAppState.selectedLocationId)
+  );
+
+  item.append(button);
+  locationList.append(item);
+}
+
+function initializeApp() {
+  const savedState = readWeatherState();
+
+  if (savedState) {
+    window.weatherAppState.locations = savedState.locations;
+    window.weatherAppState.selectedLocationId =
+      savedState.selectedLocationId;
+
+    locationList.replaceChildren();
+    savedState.locations.forEach(renderSavedLocation);
+    locationsEmpty.hidden = true;
+    locationMessage.textContent = "Выберите местоположение.";
+
+    showCityForm(
+      "Добавить город",
+      "Введите название города и выберите его из подсказок.",
+      "Добавить город"
+    );
+
+    selectLocation(savedState.selectedLocationId);
+    return;
+  }
+
+  if ("geolocation" in navigator) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        showCurrentLocation(
+          position.coords.latitude,
+          position.coords.longitude
+        );
+      },
+      handleLocationError,
+      {
+        enableHighAccuracy: false,
+        timeout: 10000,
+        maximumAge: 0,
+      }
+    );
+  } else {
+    showLocationFallback(
+      "Браузер не поддерживает геопозицию. Укажите город вручную."
+    );
+  }
+}
+
+initializeApp();
