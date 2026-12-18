@@ -27,6 +27,6 @@
 
 HTML, CSS и чистый JavaScript. Для запросов используется Fetch API, для определения местоположения - Geolocation API. Данные прогноза и поиска городов получаются через Open-Meteo Forecast и Geocoding API. Выбранные местоположения сохраняются в `localStorage`. Сторонние библиотеки и фреймворки не используются.
 
-## [Деплой]()
+## [Деплой](https://juliewh.github.io/web-lab4-forecast/)
 
-## [Видеодемонстрация рабочего приложения]()
+## [Видеодемонстрация рабочего приложения](https://drive.google.com/file/d/1Jx8OL70vD_R2SWDkByOs1MoLCQtagDHW/view?usp=sharing)
